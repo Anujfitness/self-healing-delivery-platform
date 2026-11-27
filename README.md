@@ -1,10 +1,6 @@
 # Self-Healing Delivery Platform (Linux · Shell · Python · Docker · K8s · Jenkins · Terraform · Prometheus · Grafana)
 
-Ek local, free, end-to-end platform: Terraform cluster + monitoring banata hai, Jenkins app ko
-test/scan/build/deploy karta hai, Prometheus metrics leta hai, Grafana dikhata hai, aur Python watcher
-error badhne par auto-rollback karta hai.
-
-## Architecture
+# Architecture
 ```
 git push -> Jenkins: flake8+pytest -> docker build -> Trivy -> kind load -> deploy.sh -> smoke test
                                                                    |            (fail => rollout undo)
@@ -25,8 +21,6 @@ make jenkins   # Jenkins at http://localhost:8081 -> new Pipeline job -> point t
 ```
 URLs: app http://localhost:8080 | Grafana http://localhost:3000 (admin/admin123) | Prometheus http://localhost:9090
 
-## Demo (interview me ye dikhao)
-```bash
 make load                 # terminal 1: traffic, Grafana me graphs
 make heal-watch           # terminal 2: self-healing watcher
 ./scripts/chaos.sh errors # terminal 3: 30% errors inject -> alert fire -> auto rollback
@@ -34,9 +28,7 @@ make heal-watch           # terminal 2: self-healing watcher
 ```
 Cleanup: `make down`
 
-## Kya kya hai
-| Skill | Kahan |
-|---|---|
+| Skill |
 | Linux/Shell | scripts/*.sh (strict mode, trap, rollback, smoke test, chaos) |
 | Python | app/app.py (Flask + metrics), tools/autoheal.py (stdlib only) |
 | Docker | multi-stage, non-root, healthcheck, gunicorn |
@@ -44,6 +36,3 @@ Cleanup: `make down`
 | Jenkins | Jenkinsfile: 6 stages, Trivy gate, post-failure rollback, Jenkins itself in Docker |
 | Terraform | kind cluster + helm_release + dashboard-as-code |
 | Prometheus/Grafana | RED metrics, 3 alerts, provisioned dashboard |
-
-## Improvements (aur hard banana ho to)
-Remote Terraform state, EKS module, Argo CD, Argo Rollouts canary, Loki logs, Alertmanager -> Slack, Kyverno policies.
