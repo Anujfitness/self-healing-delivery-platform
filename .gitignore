@@ -1,0 +1,6 @@
+.terraform/
+.venv/
+__pycache__/
+incidents.log
+*.tfstate
+*.tfstate.*

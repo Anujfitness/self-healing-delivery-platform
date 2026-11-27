@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: { name: devops-app-alerts, namespace: app }
+spec:
+  groups:
+    - name: devops-app
+      rules:
+        - alert: HighErrorRate
+          expr: |
+            sum(rate(http_requests_total{namespace="app",status=~"5.."}[1m]))
+            / sum(rate(http_requests_total{namespace="app"}[1m])) > 0.05
+          for: 1m
+          labels: { severity: critical }
+          annotations: { summary: "5xx error rate above 5%" }
+        - alert: HighP95Latency
+          expr: |
+            histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{namespace="app"}[2m]))) > 0.5
+          for: 2m
+          labels: { severity: warning }
+          annotations: { summary: "p95 latency above 500ms" }
+        - alert: AppPodsDown
+          expr: count(up{namespace="app",service="devops-app"} == 1) < 2
+          for: 1m
+          labels: { severity: critical }
+          annotations: { summary: "Fewer than 2 healthy app pods" }
