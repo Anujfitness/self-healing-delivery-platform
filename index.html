@@ -1,1 +1,188 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Healing Delivery Platform | DevOps Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b1120;color:#e5e7eb;line-height:1.6}
+header{padding:22px 7%;background:#111827;border-bottom:1px solid #263247;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:21px;font-weight:bold;color:#60a5fa}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:#60a5fa}
+.container{max-width:1150px;margin:auto;padding:35px 20px}
+.hero{padding:35px 0}
+.tag{color:#60a5fa;font-size:13px;letter-spacing:2px;font-weight:bold}
+h1{font-size:38px;margin:12px 0}
+.hero p{color:#9ca3af;max-width:700px}
+.actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:14px}
+.primary{background:#2563eb;color:white}
+.secondary{border:1px solid #475569;color:#e5e7eb}
+.section-title{font-size:21px;margin:30px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#131d2e;border:1px solid #29364b;padding:20px;border-radius:12px}
+.card h3{font-size:15px;color:#93c5fd;margin-bottom:10px}
+.big{font-size:23px;font-weight:bold}
+.muted{font-size:13px;color:#9ca3af;margin-top:5px}
+.status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;background:#263449;color:#cbd5e1}
+.pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stage{background:#131d2e;border:1px solid #29364b;border-radius:9px;padding:17px;text-align:center}
+.stage b{display:block;color:#93c5fd;margin-bottom:6px}
+.stage span{font-size:12px;color:#9ca3af}
+.feature{margin-bottom:13px}
+.feature b{color:#93c5fd}
+code{background:#0b1120;padding:3px 6px;border-radius:4px;color:#86efac}
+footer{text-align:center;padding:25px;color:#64748b;border-top:1px solid #263247;margin-top:35px;font-size:13px}
+@media(max-width:600px){h1{font-size:29px}nav a{margin-left:8px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚡ Self-Healing DevOps</div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#monitoring">Monitoring</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero" id="overview">
+  <div class="tag">DEVOPS AUTOMATION PROJECT</div>
+  <h1>Self-Healing Delivery Platform</h1>
+  <p>
+    An automated CI/CD platform that builds, scans, deploys and monitors
+    applications. It detects deployment failures and can automatically
+    roll back to a previous healthy version.
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/Anujfitness/self-healing-delivery-platform" target="_blank">View GitHub Repository ↗</a>
+    <a class="btn secondary" href="https://github.com/Anujfitness/self-healing-delivery-platform/actions" target="_blank">GitHub Actions ↗</a>
+  </div>
+</section>
+
+<h2 class="section-title">Project Overview</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Project Type</h3>
+    <div class="big">CI/CD</div>
+    <p class="muted">Automated delivery and recovery</p>
+  </div>
+  <div class="card">
+    <h3>Containerization</h3>
+    <div class="big">Docker</div>
+    <p class="muted">Application packaging</p>
+  </div>
+  <div class="card">
+    <h3>Orchestration</h3>
+    <div class="big">Kubernetes</div>
+    <p class="muted">Deployment using kind</p>
+  </div>
+  <div class="card">
+    <h3>Observability</h3>
+    <div class="big">Prometheus</div>
+    <p class="muted">Metrics and alert monitoring</p>
+  </div>
+</div>
+
+<section id="pipeline">
+<h2 class="section-title">CI/CD Pipeline</h2>
+<div class="pipeline">
+  <div class="stage"><b>01 · Git Push</b><span>Source code update</span></div>
+  <div class="stage"><b>02 · Jenkins</b><span>Build automation</span></div>
+  <div class="stage"><b>03 · Testing</b><span>Flake8 + Pytest</span></div>
+  <div class="stage"><b>04 · Docker</b><span>Build container image</span></div>
+  <div class="stage"><b>05 · Trivy</b><span>Security scanning</span></div>
+  <div class="stage"><b>06 · Deploy</b><span>Kubernetes deployment</span></div>
+  <div class="stage"><b>07 · Smoke Test</b><span>Deployment verification</span></div>
+  <div class="stage"><b>08 · Auto Rollback</b><span>Recover on failure</span></div>
+</div>
+<p class="muted" style="margin-top:12px">Pipeline stages represent the project's designed workflow; execution status is not being reported as live here.</p>
+</section>
+
+<section id="architecture">
+<h2 class="section-title">Technology Stack</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Infrastructure</h3>
+    <p>Linux · Terraform · Kubernetes · kind</p>
+  </div>
+  <div class="card">
+    <h3>CI/CD & Containers</h3>
+    <p>Jenkins · Docker · GitHub</p>
+  </div>
+  <div class="card">
+    <h3>Monitoring</h3>
+    <p>Prometheus · Grafana · Alert Rules</p>
+  </div>
+  <div class="card">
+    <h3>Application & Automation</h3>
+    <p>Python · Flask · Shell Scripting</p>
+  </div>
+</div>
+</section>
+
+<section id="monitoring">
+<h2 class="section-title">Monitoring & Runtime</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Grafana</h3>
+    <p class="muted">Monitoring dashboard</p>
+    <p style="margin-top:12px"><a href="http://localhost:3000" target="_blank" style="color:#60a5fa">Open Grafana ↗</a></p>
+    <span class="status">Local service · Requires running setup</span>
+  </div>
+  <div class="card">
+    <h3>Prometheus</h3>
+    <p class="muted">Metrics collection</p>
+    <p style="margin-top:12px"><a href="http://localhost:9090" target="_blank" style="color:#60a5fa">Open Prometheus ↗</a></p>
+    <span class="status">Local service · Requires running setup</span>
+  </div>
+  <div class="card">
+    <h3>Jenkins</h3>
+    <p class="muted">CI/CD automation server</p>
+    <p style="margin-top:12px"><a href="http://localhost:8081" target="_blank" style="color:#60a5fa">Open Jenkins ↗</a></p>
+    <span class="status">Local service · Requires running setup</span>
+  </div>
+  <div class="card">
+    <h3>Application</h3>
+    <p class="muted">Flask application endpoint</p>
+    <p style="margin-top:12px"><a href="http://localhost:8080" target="_blank" style="color:#60a5fa">Open Application ↗</a></p>
+    <span class="status">Local service · Requires running setup</span>
+  </div>
+</div>
+</section>
+
+<h2 class="section-title">Self-Healing Mechanism</h2>
+<div class="card">
+  <div class="feature"><b>1. Monitor:</b> Prometheus collects application metrics.</div>
+  <div class="feature"><b>2. Detect:</b> Automation checks whether HTTP 5xx errors exceed the configured threshold.</div>
+  <div class="feature"><b>3. Recover:</b> The auto-healing script can trigger Kubernetes rollout undo.</div>
+  <div class="feature"><b>4. Verify:</b> Smoke tests help verify application recovery.</div>
+  <p class="muted">Automatic recovery requires the Kubernetes cluster, monitoring and automation components to be running and configured.</p>
+</div>
+
+<h2 class="section-title">Run the Project</h2>
+<div class="card">
+  <p><code>git clone https://github.com/Anujfitness/self-healing-delivery-platform.git</code></p>
+  <p style="margin-top:12px"><code>cd self-healing-delivery-platform</code></p>
+  <p style="margin-top:12px"><code>make up</code></p>
+  <p style="margin-top:12px"><code>make build</code></p>
+  <p style="margin-top:12px"><code>make deploy</code></p>
+  <p class="muted">Check the repository README for prerequisites and the complete setup instructions.</p>
+</div>
+
+</main>
+
+<footer>
+  Self-Healing Delivery Platform · DevOps Project · Built by Anuj
+</footer>
+
+</body>
+</html>
+
